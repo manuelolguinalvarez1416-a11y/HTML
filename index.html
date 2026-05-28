@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<title>Cyber Countdown</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background:transparent;
+    font-family:Segoe UI;
+}
+
+.banner{
+
+    background: linear-gradient(90deg,#020617,#071B34);
+
+    padding:14px 28px;
+
+    border-radius:16px;
+
+    border:2px solid #00D4FF;
+
+    box-shadow:0 0 10px #00D4FF;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:30px;
+
+    color:white;
+
+    box-sizing:border-box;
+}
+
+.left{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.title{
+
+    font-size:30px;
+
+    font-weight:900;
+
+    color:#00D4FF;
+
+    letter-spacing:2px;
+
+    line-height:1;
+
+    white-space:nowrap;
+}
+
+.subtitle{
+
+    font-size:14px;
+
+    color:#FF4FD8;
+
+    margin-top:4px;
+
+    font-weight:600;
+
+    white-space:nowrap;
+}
+
+.right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    white-space:nowrap;
+}
+
+.text{
+
+    font-size:22px;
+
+    color:#C7D2FE;
+
+    font-weight:600;
+}
+
+#countdown{
+
+    font-size:34px;
+
+    font-weight:800;
+
+    letter-spacing:2px;
+
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="banner">
+
+    <div class="left">
+
+        <div class="title">
+            CYBER DAY
+        </div>
+
+        <div class="subtitle">
+            01, 02 y 03 de Junio
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <div class="text">
+            Comienza en
+        </div>
+
+        <div id="countdown">
+            00d : 00h : 00m : 00s
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function updateCountdown() {
+
+    const targetDate =
+    new Date(2026, 5, 1, 0, 0, 0).getTime();
+
+    const now =
+    new Date().getTime();
+
+    const difference =
+    targetDate - now;
+
+    const days =
+    Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours =
+    Math.floor(
+        (difference % (1000 * 60 * 60 * 24))
+        / (1000 * 60 * 60)
+    );
+
+    const minutes =
+    Math.floor(
+        (difference % (1000 * 60 * 60))
+        / (1000 * 60)
+    );
+
+    const seconds =
+    Math.floor(
+        (difference % (1000 * 60))
+        / 1000
+    );
+
+    document.getElementById('countdown').innerHTML =
+        days + 'd : '
+        + hours + 'h : '
+        + minutes + 'm : '
+        + seconds + 's';
+
+    if (difference < 0) {
+
+        document.getElementById('countdown').innerHTML =
+        '¡YA COMENZÓ!';
+
+    }
+
+}
+
+window.onload = function () {
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+};
+
+</script>
+
+</body>
+</html>
